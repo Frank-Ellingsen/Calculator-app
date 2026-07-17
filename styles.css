@@ -1,0 +1,197 @@
+/* =====================================================================
+   CSS Variables / Theme
+   ===================================================================== */
+:root {
+  /* Page */
+  --page-bg: #f0f2f5;
+
+  /* Card */
+  --card-bg:      #1c1c1e;
+  --card-radius:  28px;
+  --card-padding: 32px;
+  --card-shadow:  0 20px 60px rgba(0, 0, 0, 0.25), 0 4px 12px rgba(0, 0, 0, 0.15);
+  --card-width:   480px;
+
+  /* Display */
+  --display-color: #ffffff;
+  --display-size:  2.2rem;
+
+  /* Buttons */
+  --btn-size: 68px;
+  --btn-gap:  14px;
+
+  --btn-digit-bg:        #3a3a3c;
+  --btn-digit-fg:        #ffffff;
+  --btn-digit-hover:     #505053;
+
+  --btn-control-bg:      #636366;
+  --btn-control-fg:      #ffffff;
+  --btn-control-hover:   #7c7c7f;
+
+  --btn-operator-bg:     #ff9500;
+  --btn-operator-fg:     #ffffff;
+  --btn-operator-hover:  #ffb340;
+
+  --btn-equals-bg:       #ff9500;
+  --btn-equals-fg:       #ffffff;
+  --btn-equals-hover:    #ffb340;
+
+  /* Hint */
+  --hint-color: #ff9500;
+  --hint-size:  0.75rem;
+}
+
+/* =====================================================================
+   Reset
+   ===================================================================== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* =====================================================================
+   Page — center calculator vertically + horizontally
+   ===================================================================== */
+body {
+  background: var(--page-bg);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif;
+}
+
+/* =====================================================================
+   Calculator Card
+   ===================================================================== */
+.calculator {
+  background:    var(--card-bg);
+  border-radius: var(--card-radius);
+  padding:       var(--card-padding);
+  width:         var(--card-width);
+  box-shadow:    var(--card-shadow);
+  display:       flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* =====================================================================
+   Display
+   ===================================================================== */
+.display-area {
+  padding: 8px 4px 0;
+}
+
+.display {
+  color:       var(--display-color);
+  font-size:   var(--display-size);
+  font-weight: 300;
+  text-align:  right;
+  word-break:  break-all;
+  letter-spacing: 0.02em;
+  min-height:  3rem;
+  line-height: 1.15;
+}
+
+.hint {
+  text-align: right;
+  color:      var(--hint-color);
+  font-size:  var(--hint-size);
+  height:     1.2em;
+  opacity:    0;
+  transition: opacity 0.2s ease;
+}
+
+.hint.visible {
+  opacity: 1;
+}
+
+/* =====================================================================
+   Button Grid — 4 columns × 5 rows, equal spacing
+   ===================================================================== */
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(4, var(--btn-size));
+  grid-template-rows:    repeat(5, var(--btn-size));
+  gap: var(--btn-gap);
+  justify-content: center;
+}
+
+/* =====================================================================
+   Buttons — circular, equal size, centered text
+   ===================================================================== */
+.btn {
+  width:         var(--btn-size);
+  height:        var(--btn-size);
+  border-radius: 50%;
+  border:        none;
+  cursor:        pointer;
+  font-size:     1.1rem;
+  font-weight:   500;
+  display:       flex;
+  align-items:   center;
+  justify-content: center;
+  transition:    background 0.15s ease, transform 0.1s ease;
+  user-select:   none;
+  outline:       none;
+  line-height:   1;
+}
+
+.btn:focus-visible {
+  box-shadow: 0 0 0 3px rgba(255, 149, 0, 0.55);
+}
+
+.btn:active {
+  transform: scale(0.91);
+}
+
+/* Digit buttons — dark gray hover */
+.btn--digit {
+  background: var(--btn-digit-bg);
+  color:      var(--btn-digit-fg);
+}
+.btn--digit:hover {
+  background: var(--btn-digit-hover);
+}
+
+/* Control buttons (AC, ⌫, ±) — light gray hover */
+.btn--control {
+  background: var(--btn-control-bg);
+  color:      var(--btn-control-fg);
+}
+.btn--control:hover {
+  background: var(--btn-control-hover);
+}
+
+/* Operator buttons (÷ × − + %) — orange hover */
+.btn--operator {
+  background: var(--btn-operator-bg);
+  color:      var(--btn-operator-fg);
+}
+.btn--operator:hover {
+  background: var(--btn-operator-hover);
+}
+
+/* Equals button */
+.btn--equals {
+  background: var(--btn-equals-bg);
+  color:      var(--btn-equals-fg);
+}
+.btn--equals:hover {
+  background: var(--btn-equals-hover);
+}
+
+/* =====================================================================
+   Responsive — narrow viewports
+   ===================================================================== */
+@media (max-width: 520px) {
+  :root {
+    --card-width:    100vw;
+    --card-padding:  20px;
+    --card-radius:   0;
+    --btn-size:      54px;
+    --btn-gap:       10px;
+    --display-size:  1.9rem;
+  }
+}
